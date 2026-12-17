@@ -18,6 +18,20 @@
   "execution": "trusted-worker",
   "pluginApi": 1,
   "main": "src/worker.ts",
+  "screenshots": [
+    {
+      "path": "images/screenshots-dark.png",
+      "alt": "Three panels with sample sessions: Folders with pins and colored folders, the #release label across two projects, and Cards with Focus and Resume",
+      "caption": "Folders, labels and cards",
+      "theme": "dark"
+    },
+    {
+      "path": "images/screenshots-light.png",
+      "alt": "Three panels with sample sessions: Folders with pins and colored folders, the #release label across two projects, and Cards with Focus and Resume",
+      "caption": "Folders, labels and cards",
+      "theme": "light"
+    }
+  ],
   "contributes": {
     "panels": [
       {

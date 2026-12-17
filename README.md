@@ -4,13 +4,11 @@
 
 <p align="center">
   <a href="https://github.com/0xskars/session-bookmark-bokgwi/actions/workflows/ci.yml"><img src="https://github.com/0xskars/session-bookmark-bokgwi/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <a href="https://github.com/0xskars/session-bookmark-bokgwi/releases/latest"><img src="https://img.shields.io/github/v/release/0xskars/session-bookmark-bokgwi?label=release&color=6a6fe0" alt="Latest release" /></a>
   <img src="https://img.shields.io/badge/license-MIT-6a6fe0" alt="License: MIT" />
 </p>
 
 **Session Bookmark** (Bokgwi, 복귀, "return to duty") is an [Orca](https://orca.dev) plugin for getting back to your coding agent sessions. Pin them, file them into project folders, label them across projects, and resume them, even after Orca crashed, a pane closed, or a session started in the wrong folder.
-
-> [!NOTE]
-> **Private review.** This repository is private and nothing has been released: there is no tag, no GitHub release and no Orca catalog entry. To try it, load a local checkout into Orca as a development plugin, as described in [Installation](#installation).
 
 ## Screenshots
 
@@ -36,25 +34,23 @@
 
 ## Installation
 
-Session Bookmark is not in Orca's plugin directory and `orca plugin install` does not offer it. Load a local checkout instead. You need [Orca](https://orca.dev) 1.4.295 or newer, its `orca` CLI, and read access to this repository.
+Get Session Bookmark from [Orca plugins](https://orca.dev/plugins/0xskars/session-bookmark-bokgwi), or run:
 
 ```sh
-git clone https://github.com/0xskars/session-bookmark-bokgwi.git
-cd session-bookmark-bokgwi
-orca plugin dev load .
+orca plugin install 0xskars/session-bookmark-bokgwi
 ```
 
-Orca refuses to run new code until you approve it: `dev load` lists the access Session Bookmark asks for and prints a fingerprint. Read the list ([SECURITY.md](SECURITY.md) explains each item), then approve it:
+It needs [Orca](https://orca.dev) 1.4.295 or newer. Orca runs no new code until you approve it: the install lists the access Session Bookmark asks for and prints a fingerprint. Read the list ([SECURITY.md](SECURITY.md) explains each item), then approve it:
 
 ```sh
-orca plugin dev load . --approve <fingerprint>
+orca plugin install 0xskars/session-bookmark-bokgwi --approve <fingerprint>
 ```
 
-Orca reloads the plugin when its files change. `orca plugin dev unload .` removes it. If another copy of Session Bookmark is already loaded as a development folder, unload that one first so only one copy runs.
+To run it from a checkout instead, follow [CONTRIBUTING.md](CONTRIBUTING.md#setup).
 
 ## Usage & documentation
 
-Session Bookmark is a panel in Orca's right sidebar, behind the bookmark icon; `orca plugin open local.session-bookmark-bokgwi` shows it. The **Bookmarks** item in the status bar and the **Session Bookmark: Toggle sidebar** command show or hide that sidebar. **Bookmarks** stays empty until you bookmark something: open **All**, select a session and press **Pin**.
+Session Bookmark is a panel in Orca's right sidebar, behind the bookmark icon; `orca plugin open 0xskars.session-bookmark-bokgwi` shows it. The **Bookmarks** item in the status bar and the **Session Bookmark: Toggle sidebar** command show or hide that sidebar. **Bookmarks** stays empty until you bookmark something: open **All**, select a session and press **Pin**.
 
 - [Guide](docs/guide.md): each part of the panel, with a short walkthrough.
 - [SECURITY.md](SECURITY.md): what it reads and why it needs each access.
@@ -80,7 +76,6 @@ Session Bookmark is a panel in Orca's right sidebar, behind the bookmark icon; `
 
 ### Limitations
 
-- **Not released.** It runs only from a local checkout loaded with `orca plugin dev load`.
 - **This computer only.** It reads the OMP, Claude Code and Codex stores of the machine Orca runs on. SSH and WSL hosts, other machines and OpenCode's SQLite store are not read.
 - **Claude Code and Codex need their original folder.** Their CLIs find a session from the cwd it started in. When that folder is gone, Session Bookmark offers a handoff instead of copying or rewriting their files. OMP resumes from its file.
 - **No transcript, no resume.** A session whose transcript is gone, or that only Orca's journal remembers, can only continue as a handoff.

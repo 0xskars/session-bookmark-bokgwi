@@ -12,7 +12,7 @@ labels: bug
 **What you expected**
 
 **Versions**
-- Session Bookmark (commit, `git rev-parse --short HEAD`):
+- Session Bookmark (version from `orca plugin list`, or the commit of a checkout):
 - Orca (`orca --version`):
 - OS:
 - Agent (OMP, Claude Code, Codex) and its version:

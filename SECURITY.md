@@ -2,9 +2,11 @@
 
 ## Reporting a vulnerability
 
-The repository is private, and GitHub's private vulnerability reporting only works for public repositories. Until it is public, open an [issue](https://github.com/0xskars/session-bookmark-bokgwi/issues/new) whose title starts with `Security:`; only the repository's collaborators can see it. Include what you found, how to reproduce it, and the commit and Orca version. Use sample sessions; never paste a transcript, a real path or a token.
+Report it privately, never in a public issue or pull request. First ask [@0xskars](https://github.com/0xskars) for a private channel: open an [issue](https://github.com/0xskars/session-bookmark-bokgwi/issues/new) titled `Security: private channel request` and say only that you have something to report privately. Issues are public, so do not describe the problem, how to reproduce it, or where it is until @0xskars has given you a private channel.
 
-Fixes go to `main`.
+Then send what you found, how to reproduce it, and the Session Bookmark and Orca versions through that channel. Use sample sessions; never share a transcript, a real path or a token.
+
+Fixes go into the next release.
 
 ## What Session Bookmark can do
 

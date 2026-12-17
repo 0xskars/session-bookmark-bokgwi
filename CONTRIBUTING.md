@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for helping. The repository is in private review: only its collaborators can read it, open [issues](https://github.com/0xskars/session-bookmark-bokgwi/issues/new/choose) and send pull requests. An issue is the best way in: a bug with steps to reproduce, or an idea with the problem it solves.
+Thanks for helping. An [issue](https://github.com/0xskars/session-bookmark-bokgwi/issues/new/choose) is the best way in: a bug with steps to reproduce, or an idea with the problem it solves. Security problems go privately, as [SECURITY.md](SECURITY.md) says, never into an issue.
 
 ## Prerequisites
 
@@ -15,7 +15,7 @@ orca plugin types .      # writes Orca's typings into .orca/, which Git ignores
 orca plugin dev load .   # then re-run with the --approve <fingerprint> it prints
 ```
 
-Orca reloads the plugin when files change. A dev-loaded Session Bookmark answers `orca plugin dev request local.session-bookmark-bokgwi <request>`; the requests and their payloads are typed in `src/protocol.ts`.
+Orca reloads the plugin when files change, and `orca plugin dev unload .` removes it. If Session Bookmark is also installed from Orca plugins, disable that copy while you work (`orca plugin disable 0xskars.session-bookmark-bokgwi`) so only one runs. A dev-loaded Session Bookmark answers `orca plugin dev request local.session-bookmark-bokgwi <request>`; the requests and their payloads are typed in `src/protocol.ts`.
 
 ## Checks
 
@@ -86,6 +86,8 @@ Session Bookmark is MIT licensed: you may fork it, change it and publish your ow
 
 ## Releases
 
-Nothing has been released. A release will be a `vX.Y.Z` tag on `main` whose version matches `orca-plugin.json` and whose section exists in `CHANGELOG.md` (rename **Unreleased** to the version and date). The Release workflow checks both, runs every check, and publishes a GitHub release with a source archive and a provenance attestation. While the repository is private the Release job is skipped, so a stray tag releases nothing. Only the maintainer pushes release tags. The plugin is in no Orca catalog.
+A release is an annotated `vX.Y.Z` tag on `main` whose version matches `orca-plugin.json` and whose section exists in `CHANGELOG.md` (rename **Unreleased** to the version and date). The Release workflow checks both, runs every check, and publishes a GitHub release with a source archive and a provenance attestation. Only the maintainer pushes release tags.
+
+The repository's `orca-plugin` topic lists it in Orca's community plugin directory, which picks up each new version tag, usually within an hour; [its page](https://orca.dev/plugins/0xskars/session-bookmark-bokgwi) shows whether a version is listed. A listed version never changes, so a fix ships as a new version, never as a moved tag.
 
 Dependabot proposes updates to the pinned GitHub Actions once a week. Moving CI to a newer Orca is a manual change to `.github/orca.json` (version and the package's SHA-256).

@@ -13,7 +13,7 @@ concurrency:
 jobs:
   release:
     name: Release
-    # Private review: a tag pushed while the repository is private releases nothing.
+    # A tag pushed while the repository is private releases nothing.
     if: ${{ !github.event.repository.private }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
