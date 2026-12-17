@@ -1,0 +1,84 @@
+<!doctype html>
+<!-- The README screenshots (images/screenshots-dark.png, screenshots-light.png): three panel captures side by side on the
+     cover's paper, warm in light and charcoal in dark, with halftone dots rising from the edges and one red bookmark ribbon.
+     make.sh renders it at 1600×1000 ×1.6 (2560×1600); the hash picks the theme (#dark or #light) and the captures sit in
+     captures/ beside it as <moment>-<theme>.png, 420 × 882 CSS px each. -->
+<html>
+<head>
+<meta charset="utf-8" />
+<style>
+  html, body { margin: 0; width: 1600px; height: 1000px; overflow: hidden; }
+  body { position: relative; }
+  body.light { background: #f3eee2; }
+  body.dark { background: #171513; }
+
+  /* Paper grain: sparse specks of fractal noise, dark on light and light on dark. */
+  .grain { position: absolute; inset: 0; background-size: 320px 320px; }
+  .light .grain { opacity: 0.07; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.24 0 0 0 0 0.18 0 0 0 0 0.1 1 0 0 0 0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='0 0 0 0 0.6 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"); }
+  .dark .grain { opacity: 0.07; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 0.95 0 0 0 0 0.86 1 0 0 0 0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='0 0 0 0 0.6 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"); }
+
+  .halftone { position: absolute; inset: 0; width: 1600px; height: 1000px; }
+
+  /* The ribbon hangs from the top edge in the right margin, clear of the panels. */
+  .ribbon { position: absolute; left: 1504px; top: 0; width: 32px; height: 168px; }
+  .light .ribbon { filter: drop-shadow(0 6px 8px rgba(70, 40, 20, 0.16)); }
+  .dark .ribbon { opacity: 0.9; filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.5)); }
+
+  .panels { position: absolute; inset: 59px 0 0; display: flex; justify-content: center; gap: 40px; }
+  .panel { width: 420px; height: 882px; border-radius: 14px; overflow: hidden; }
+  .light .panel { box-shadow: 0 0 0 1px rgba(60, 40, 20, 0.12), 0 26px 70px rgba(70, 45, 20, 0.16); }
+  .dark .panel { box-shadow: 0 0 0 1px rgba(255, 240, 220, 0.12), 0 34px 90px rgba(0, 0, 0, 0.6); }
+  .panel img { display: block; width: 100%; }
+</style>
+</head>
+<body>
+  <div class="grain"></div>
+  <canvas class="halftone" width="1600" height="1000"></canvas>
+  <svg class="ribbon" viewBox="0 0 32 168" aria-hidden="true">
+    <path d="M0 0H32V168L16 153L0 168Z" fill="#e84528" />
+    <path d="M0 0H6V162.4L0 168Z" fill="#c9361d" />
+  </svg>
+  <div class="panels">
+    <div class="panel"><img data-shot="folders" alt="" /></div>
+    <div class="panel"><img data-shot="labels" alt="" /></div>
+    <div class="panel"><img data-shot="cards" alt="" /></div>
+  </div>
+  <script>
+    const theme = location.hash.slice(1) === 'light' ? 'light' : 'dark'
+    document.body.className = theme
+    for (const img of document.querySelectorAll('[data-shot]')) img.src = `captures/${img.dataset.shot}-${theme}.png`
+
+    // A 45° halftone screen whose dots grow toward the bottom-left corner and the bottom edge, like the cover's print shading.
+    const canvas = document.querySelector('.halftone')
+    const scale = window.devicePixelRatio || 1
+    canvas.width = 1600 * scale
+    canvas.height = 1000 * scale
+    const ctx = canvas.getContext('2d')
+    ctx.scale(scale, scale)
+    ctx.fillStyle = theme === 'light' ? 'rgba(52, 40, 28, 0.17)' : 'rgba(240, 228, 206, 0.12)'
+    const step = 12
+    const largest = 3.8
+    const ease = (t) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t))
+    const weight = (x, y) => {
+      const corner = 1 - Math.hypot(x / 760, (1000 - y) / 560)
+      const edge = 1 - (1000 - y) / 150
+      const far = 1 - Math.hypot((1600 - x) / 300, (1000 - y) / 210)
+      return ease(Math.max(corner, edge * 0.55, far * 0.8))
+    }
+    const rows = Math.ceil(2600 / step)
+    for (let i = -rows; i <= rows; i++) {
+      for (let j = -rows; j <= rows; j++) {
+        // Grid points on axes turned 45°, so the screen reads as print rather than as a plain grid.
+        const x = 800 + (i - j) * step * Math.SQRT1_2
+        const y = 500 + (i + j) * step * Math.SQRT1_2
+        if (x < -step || x > 1600 + step || y < -step || y > 1000 + step) continue
+        const r = largest * weight(x, y)
+        if (r < 0.45) continue
+        ctx.beginPath()
+        ctx.arc(x, y, r, 0, Math.PI * 2)
+        ctx.fill()
+      }
+    }
+  </script>
+</body>
+</html>

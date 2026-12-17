@@ -1,0 +1,132 @@
+{
+  "$schema": "https://raw.githubusercontent.com/stablyai/orca/main/docs/schemas/plugins/orca-plugin.v2.schema.json",
+  "manifestVersion": 2,
+  "id": "session-bookmark-bokgwi",
+  "name": "Session Bookmark",
+  "version": "0.1.0",
+  "description": "Keep the agent sessions you pin or file, and get back to them even after a crash or a lost folder.",
+  "icon": "images/icon.png",
+  "author": {
+    "name": "0xskars"
+  },
+  "repository": "https://github.com/0xskars/session-bookmark-bokgwi",
+  "homepage": "https://github.com/0xskars/session-bookmark-bokgwi#readme",
+  "license": "MIT",
+  "engines": {
+    "orca": ">=1.4.295"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker.ts",
+  "contributes": {
+    "panels": [
+      {
+        "id": "session-bookmark-bokgwi",
+        "title": "Session Bookmark",
+        "icon": {
+          "path": "M6.5 3.5h11a1 1 0 0 1 1 1v16l-6.5-4.2-6.5 4.2v-16a1 1 0 0 1 1-1z",
+          "viewBox": "0 0 24 24",
+          "mode": "stroke"
+        },
+        "entry": "src/ui/panel.tsx",
+        "ui": "components"
+      }
+    ],
+    "commands": [
+      {
+        "id": "bookmark.toggleSidebar",
+        "title": "Session Bookmark: Toggle sidebar",
+        "action": "sidebar.right.toggle"
+      },
+      {
+        "id": "bookmark.refresh",
+        "title": "Session Bookmark: Scan sessions now"
+      }
+    ],
+    "statusBarItems": [
+      {
+        "id": "session-count",
+        "text": "Bookmarks",
+        "icon": "star",
+        "tooltip": "Session Bookmark",
+        "command": "bookmark.toggleSidebar"
+      }
+    ],
+    "events": [
+      {
+        "on": "agent.status.changed"
+      }
+    ],
+    "settings": [
+      {
+        "key": "scan.omp",
+        "title": "Scan OMP sessions",
+        "description": "Read OMP's session files under ~/.omp so a session survives an Orca crash or a lost pane.",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "key": "scan.claude",
+        "title": "Scan Claude Code sessions",
+        "description": "Read Claude Code's session files under ~/.claude/projects. Resume needs the session's original cwd.",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "key": "scan.codex",
+        "title": "Scan Codex sessions",
+        "description": "Read Codex rollouts under ~/.codex when that store exists.",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "key": "resume.mode",
+        "title": "Resume with",
+        "description": "'auto' tries Orca's own resume first, then the agent CLI, then a handoff. 'handoff' always starts a new session with the old context.",
+        "type": "string",
+        "enum": [
+          "auto",
+          "orca",
+          "cli",
+          "handoff"
+        ],
+        "default": "auto"
+      },
+      {
+        "key": "cache.seconds",
+        "title": "Keep the scan for (seconds)",
+        "description": "How long the panel reuses a scan before reading session files again. Refresh in the panel scans at once.",
+        "type": "integer",
+        "default": 30,
+        "minimum": 5,
+        "maximum": 600
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "kind": "storage:own"
+    },
+    {
+      "kind": "settings:own"
+    },
+    {
+      "kind": "workspace:read"
+    },
+    {
+      "kind": "workspace:write"
+    },
+    {
+      "kind": "agent:read"
+    },
+    {
+      "kind": "agent:launch"
+    },
+    {
+      "kind": "history:read"
+    },
+    {
+      "kind": "terminal:send"
+    }
+  ]
+}

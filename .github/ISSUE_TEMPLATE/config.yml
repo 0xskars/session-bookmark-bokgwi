@@ -1,0 +1,4 @@
+contact_links:
+  - name: Report a security issue
+    url: https://github.com/0xskars/session-bookmark-bokgwi/blob/main/SECURITY.md#reporting-a-vulnerability
+    about: While the repository is private, private vulnerability reporting is off; SECURITY.md says how to report.
