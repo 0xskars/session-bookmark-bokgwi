@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# Composes the README screenshots, images/screenshots-dark.png and images/screenshots-light.png, from six panel captures
-# with Google Chrome (macOS). The captures are the panel as Orca draws the sample sessions in src/ui/panel.check.ts,
+# Composes the README screenshots, images/screenshots-dark.webp and images/screenshots-light.webp, from six panel captures
+# with Google Chrome (macOS) and cwebp (`brew install webp`), lossless so every pixel of the panels stays as Orca drew it.
+# The captures are the panel as Orca draws the sample sessions in src/ui/panel.check.ts,
 # 420 × 882 CSS px at twice the size (840 × 1764; 420 × 882 works too, only softer), named <moment>-<theme>.png:
 #   folders  Folders, every group open, "Remake the product tour video" selected
 #   labels   the #release label, "Retry webhooks with backoff" selected, Add pinned sessions open
@@ -30,7 +31,8 @@ cp "$art/screenshots.html" "$work/"
 
 for theme in dark light; do
   "$chrome" --headless=new --user-data-dir="$work/chrome" --no-first-run --disable-gpu --hide-scrollbars \
-    --force-device-scale-factor=1.6 --window-size=1600,1000 --screenshot="$root/images/screenshots-$theme.png" \
+    --force-device-scale-factor=1.6 --window-size=1600,1000 --screenshot="$work/screenshots-$theme.png" \
     "file://$work/screenshots.html#$theme" >/dev/null 2>&1
-  echo "  images/screenshots-$theme.png"
+  cwebp -quiet -lossless -z 9 -metadata none "$work/screenshots-$theme.png" -o "$root/images/screenshots-$theme.webp"
+  echo "  images/screenshots-$theme.webp"
 done

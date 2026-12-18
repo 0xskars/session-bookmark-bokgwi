@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="images/cover.png" alt="Bokgwi, Session Bookmark for Orca: a black cat asleep on a retro computer whose screen shows a terminal prompt, with a red bookmark ribbon coming out of its disk slot. Pin, label, and resume your coding agent sessions." width="960" />
+  <img src="images/cover.webp" alt="Bokgwi, Session Bookmark for Orca: a black cat asleep on a retro computer whose screen shows a terminal prompt, with a red bookmark ribbon coming out of its disk slot. Pin, label, and resume your coding agent sessions." width="960" />
 </p>
 
 <p align="center">
@@ -13,12 +13,12 @@
 ## Screenshots
 
 <p align="center">
-  <a href="images/screenshots-light.png"><picture>
-    <source media="(prefers-color-scheme: dark)" srcset="images/screenshots-dark.png" />
-    <img src="images/screenshots-light.png" alt="Session Bookmark in Orca with sample sessions, in three panels. Folders: two pinned sessions, then the acme-api and acme-web projects with blue, green and orange folders, and the selected session's Resume and Pin. Labels: the red #release label gathers sessions from both projects, with Add pinned sessions, Rename or recolor and Delete label. Cards: one card per session with colored label chips and Focus or Resume." width="960" />
+  <a href="images/screenshots-light.webp"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="images/screenshots-dark.webp" />
+    <img src="images/screenshots-light.webp" alt="Session Bookmark in Orca with sample sessions, in three panels. Folders: two pinned sessions, then the acme-api and acme-web projects with blue, green and orange folders, and the selected session's Resume and Pin. Labels: the red #release label gathers sessions from both projects, with Add pinned sessions, Rename or recolor and Delete label. Cards: one card per session with colored label chips and Focus or Resume." width="960" />
   </picture></a>
   <br />
-  <sub>Full size: <a href="images/screenshots-light.png">light</a> · <a href="images/screenshots-dark.png">dark</a></sub>
+  <sub>Full size: <a href="images/screenshots-light.webp">light</a> · <a href="images/screenshots-dark.webp">dark</a></sub>
 </p>
 
 ## Features

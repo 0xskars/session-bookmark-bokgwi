@@ -4,8 +4,8 @@ Session Bookmark keeps a session list that does not depend on Orca still having 
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="../images/panel-dark.png" />
-    <img src="../images/panel-light.png" alt="The panel with sample sessions: Bookmarks, Frequent and All tabs, the label menu and the Folders or Cards switch, a Pinned group, projects with colored folders, and the selected session's title, Resume and Pin below" width="420" />
+    <source media="(prefers-color-scheme: dark)" srcset="../images/panel-dark.webp" />
+    <img src="../images/panel-light.webp" alt="The panel with sample sessions: Bookmarks, Frequent and All tabs, the label menu and the Folders or Cards switch, a Pinned group, projects with colored folders, and the selected session's title, Resume and Pin below" width="420" />
   </picture>
 </p>
 

@@ -43,11 +43,13 @@ Never put your own sessions, titles or paths into a fixture, a screenshot, an is
 
 ## Screenshots and the cover
 
-`images/panel-dark.png` and `images/panel-light.png` come from the `session` and `session-light` scenarios: `orca plugin shot . --scenario session --theme dark --width 420 --out images/panel-dark.png`, and the same with `session-light` and `--theme light`. `--theme` only takes effect while Orca's window is hidden or minimized.
+Images are WebP, and every file in the repository ships with the plugin, so keep them small: lossless for anything that shows the panel, so its text stays exactly as Orca drew it, and lossy only for the illustration. Encode with `cwebp` (`brew install webp`).
 
-The README screenshots, `images/screenshots-dark.png` and `images/screenshots-light.png`, put three panels side by side on the cover's paper: Folders, the `#release` label and Cards. `.github/art/make.sh` composes them from `.github/art/screenshots.html` and six captures of the panel as Orca draws the sample sessions, 420 × 882 CSS px at twice the size; its header lists each capture's state. The captures stay out of Git (`.github/art/captures/`, or `ART_CAPTURES=<dir>`), so redo them from the sample sessions only, in both themes, whenever the panel changes.
+`images/panel-dark.webp` and `images/panel-light.webp` come from the `session` and `session-light` scenarios: `orca plugin shot . --scenario session --theme dark --width 420 --out panel-dark.png`, then `cwebp -lossless -z 9 -metadata none panel-dark.png -o images/panel-dark.webp`, and the same with `session-light` and `--theme light`. `--theme` only takes effect while Orca's window is hidden or minimized.
 
-`images/cover.png` is the approved Bokgwi illustration, 2400 × 1200. It is artwork, not a screenshot: it shows no panel and no session data. Change it only with the maintainer's approval, and keep the panel in the screenshots above rather than in the cover.
+The README screenshots, `images/screenshots-dark.webp` and `images/screenshots-light.webp`, are also the plugin page's screenshots. They put three panels side by side on the cover's paper: Folders, the `#release` label and Cards. `.github/art/make.sh` composes them from `.github/art/screenshots.html` and six captures of the panel as Orca draws the sample sessions, 420 × 882 CSS px at twice the size; its header lists each capture's state. The captures stay out of Git (`.github/art/captures/`, or `ART_CAPTURES=<dir>`), so redo them from the sample sessions only, in both themes, whenever the panel changes.
+
+`images/cover.webp` is the approved Bokgwi illustration, the README hero and the plugin page cover. It is artwork, not a screenshot: it shows no panel and no session data. `.github/art/cover.sh` makes it from the original 2400 × 1200 PNG (`images/cover.png` at the `v0.1.0` tag): the artwork unchanged on a 16:10 canvas of its own paper, 1920 × 1200. Change it only with the maintainer's approval, and keep the panel in the screenshots above rather than in the cover.
 
 ## Code map
 

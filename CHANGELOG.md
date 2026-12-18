@@ -2,6 +2,15 @@
 
 All notable changes are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.1.1] - 2026-12-18
+
+Smaller images and a cover for the plugin page. The plugin's code and the access it asks for are the same as in 0.1.0.
+
+### Changed
+
+- The images are WebP, which takes the plugin from 4.8 MB to 1.2 MB. The README screenshots and the guide's panels are lossless, pixel for pixel the same as in 0.1.0.
+- The plugin page in Orca shows the Bokgwi cover, the same image as the README hero: the approved illustration, unchanged, on a 16:10 canvas of its own paper.
+
 ## [0.1.0] - 2026-12-18
 
 The first release.

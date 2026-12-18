@@ -42,4 +42,4 @@ It asks Orca for:
 
 Session titles, first requests and file paths can contain sensitive text. They stay in the plugin's local storage and the panel; the plugin sends them nowhere. A handoff prompt goes to the agent you choose, in your own terminal, exactly as if you typed it.
 
-Tests, `orca plugin check` scenarios and screenshots use sample sessions only (`src/ui/panel.check.ts` and the test fixtures), never anyone's own sessions. The README cover is an illustration and holds no session data.
+Tests, `orca plugin check` scenarios and screenshots use sample sessions only (`src/ui/panel.check.ts` and the test fixtures), never anyone's own sessions. The cover, in the README and on the plugin page, is an illustration and holds no session data.

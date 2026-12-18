@@ -3,7 +3,7 @@
   "manifestVersion": 2,
   "id": "session-bookmark-bokgwi",
   "name": "Session Bookmark",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Keep the agent sessions you pin or file, and get back to them even after a crash or a lost folder.",
   "icon": "images/icon.png",
   "author": {
@@ -18,15 +18,19 @@
   "execution": "trusted-worker",
   "pluginApi": 1,
   "main": "src/worker.ts",
+  "cover": {
+    "path": "images/cover.webp",
+    "alt": "Bokgwi, Session Bookmark for Orca: a black cat asleep on a retro computer showing a terminal prompt, a red bookmark ribbon coming out of its disk slot"
+  },
   "screenshots": [
     {
-      "path": "images/screenshots-dark.png",
+      "path": "images/screenshots-dark.webp",
       "alt": "Three panels with sample sessions: Folders with pins and colored folders, the #release label across two projects, and Cards with Focus and Resume",
       "caption": "Folders, labels and cards",
       "theme": "dark"
     },
     {
-      "path": "images/screenshots-light.png",
+      "path": "images/screenshots-light.webp",
       "alt": "Three panels with sample sessions: Folders with pins and colored folders, the #release label across two projects, and Cards with Focus and Resume",
       "caption": "Folders, labels and cards",
       "theme": "light"
