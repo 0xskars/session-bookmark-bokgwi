@@ -2,6 +2,8 @@
 
 Thanks for helping. An [issue](https://github.com/0xskars/session-bookmark-bokgwi/issues/new/choose) is the best way in: a bug with steps to reproduce, or an idea with the problem it solves. Security problems go privately, as [SECURITY.md](SECURITY.md) says, never into an issue.
 
+Everyone taking part in issues, pull requests and discussions follows the [Code of Conduct](CODE_OF_CONDUCT.md). Coding agents should also read [AGENTS.md](AGENTS.md).
+
 ## Prerequisites
 
 - [Orca](https://orca.dev) 1.4.295 or newer, with its `orca` CLI.
@@ -43,13 +45,15 @@ Never put your own sessions, titles or paths into a fixture, a screenshot, an is
 
 ## Screenshots and the cover
 
-Images are WebP, and every file in the repository ships with the plugin, so keep them small: lossless for anything that shows the panel, so its text stays exactly as Orca drew it, and lossy only for the illustration. Encode with `cwebp` (`brew install webp`).
+Keep images small: they ship with the plugin. The panel captures and gallery are lossless WebP. The art scripts use Google Chrome on macOS and `cwebp` (`brew install webp`).
 
 `images/panel-dark.webp` and `images/panel-light.webp` come from the `session` and `session-light` scenarios: `orca plugin shot . --scenario session --theme dark --width 420 --out panel-dark.png`, then `cwebp -lossless -z 9 -metadata none panel-dark.png -o images/panel-dark.webp`, and the same with `session-light` and `--theme light`. `--theme` only takes effect while Orca's window is hidden or minimized.
 
-The README screenshots, `images/screenshots-dark.webp` and `images/screenshots-light.webp`, are also the plugin page's screenshots. They put three panels side by side on the cover's paper: Folders, the `#release` label and Cards. `.github/art/make.sh` composes them from `.github/art/screenshots.html` and six captures of the panel as Orca draws the sample sessions, 420 × 882 CSS px at twice the size; its header lists each capture's state. The captures stay out of Git (`.github/art/captures/`, or `ART_CAPTURES=<dir>`), so redo them from the sample sessions only, in both themes, whenever the panel changes.
+The README and the Orca gallery share `images/screenshots-dark.webp` and `images/screenshots-light.webp`: Folders, the `#release` label and Cards. `.github/art/make.sh` composes them from `.github/art/screenshots.html` and six captures of the sample sessions, 420 × 882 CSS px at twice the size. Its header lists each capture's state. Keep captures outside Git (`.github/art/captures/` or `ART_CAPTURES=<dir>`). Redo both themes when the panel changes.
 
-`images/cover.webp` is the approved Bokgwi illustration, the README hero and the plugin page cover. It is artwork, not a screenshot: it shows no panel and no session data. `.github/art/cover.sh` makes it from the original 2400 × 1200 PNG (`images/cover.png` at the `v0.1.0` tag): the artwork unchanged on a 16:10 canvas of its own paper, 1920 × 1200. Change it only with the maintainer's approval, and keep the panel in the screenshots above rather than in the cover.
+Run `.github/art/cover.sh` from a checkout to rebuild `images/marketplace.webp` (1920 × 1200) from `.github/art/cover.html`, `images/icon.png` and the committed dark gallery. No live sessions or separate captures are needed. If you change the gallery layout, adjust the Cards crop in `cover.html`. Check that the pinned cards, labels and Resume are visible at 800 × 500 and the name is clear at thumbnail size.
+
+`images/illustration.webp` is the approved cat artwork linked from the guide, not the marketplace cover. `.github/art/illustration.sh` rebuilds it from `images/cover.png` at `v0.1.0`. Change the illustration only with the maintainer's approval.
 
 ## Code map
 
@@ -80,7 +84,7 @@ The README screenshots, `images/screenshots-dark.webp` and `images/screenshots-l
 1. Branch from `main` and keep the change to one topic.
 2. Add or update tests for logic changes; CI has to pass.
 3. Update `README.md`, `docs/guide.md` and `CHANGELOG.md` (under **Unreleased**) when behaviour changes.
-4. Open the pull request and fill in the template. `@0xskars` reviews every change (`.github/CODEOWNERS`); it is squash-merged.
+4. Open the pull request and fill in the template. `@0xskars` is the code owner and reviews pull requests before squash-merging them.
 
 ## Forks
 

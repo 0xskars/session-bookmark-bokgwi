@@ -1,6 +1,6 @@
 ---
 name: Bug report
-about: Something in Session Bookmark does not work as expected
+about: Something in Session Bookmark Bokgwi does not work as expected
 labels: bug
 ---
 
@@ -12,9 +12,9 @@ labels: bug
 **What you expected**
 
 **Versions**
-- Session Bookmark (version from `orca plugin list`, or the commit of a checkout):
+- Session Bookmark Bokgwi (version from `orca plugin list`, or the commit of a checkout):
 - Orca (`orca --version`):
 - OS:
 - Agent (OMP, Claude Code, Codex) and its version:
 
-Logs (`orca plugin logs <key>`, key from `orca plugin list`) or a screenshot help. Do not paste a transcript, and replace titles and paths you would not share with sample ones.
+Use sample sessions only. Redact titles, paths, prompts, replies and tokens from any logs (`orca plugin logs <key>`) or screenshots. Never post a transcript. For vulnerabilities, follow the [security policy](https://github.com/0xskars/session-bookmark-bokgwi/blob/main/SECURITY.md#reporting-a-vulnerability) instead.

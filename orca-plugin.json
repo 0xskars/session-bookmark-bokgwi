@@ -2,9 +2,9 @@
   "$schema": "https://raw.githubusercontent.com/stablyai/orca/main/docs/schemas/plugins/orca-plugin.v2.schema.json",
   "manifestVersion": 2,
   "id": "session-bookmark-bokgwi",
-  "name": "Session Bookmark",
-  "version": "0.1.1",
-  "description": "Keep the agent sessions you pin or file, and get back to them even after a crash or a lost folder.",
+  "name": "Session Bookmark Bokgwi",
+  "version": "0.1.2",
+  "description": "Pin OMP, Claude Code and Codex sessions in Orca, organize them with folders and colored labels, and resume after a crash or a closed tab.",
   "icon": "images/icon.png",
   "author": {
     "name": "0xskars"
@@ -19,8 +19,8 @@
   "pluginApi": 1,
   "main": "src/worker.ts",
   "cover": {
-    "path": "images/cover.webp",
-    "alt": "Bokgwi, Session Bookmark for Orca: a black cat asleep on a retro computer showing a terminal prompt, a red bookmark ribbon coming out of its disk slot"
+    "path": "images/marketplace.webp",
+    "alt": "Bokgwi, Session Bookmark for Orca: the bookmark icon beside a dark Cards view with pinned sessions, colored labels, Focus and Resume"
   },
   "screenshots": [
     {

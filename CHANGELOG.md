@@ -2,6 +2,18 @@
 
 All notable changes are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.1.2] - 2026-12-21
+
+### Changed
+
+- The Orca listing now uses the full name **Session Bookmark Bokgwi** and shows pinned sessions, labels and Resume in the dark Cards view. The sidebar and command names are unchanged.
+- The README shows Folders, Labels and Cards in your theme. The [guide](https://github.com/0xskars/session-bookmark-bokgwi/blob/main/docs/guide.md) covers recovery, settings, limits and what a handoff shares with an agent. It also links to the original cat illustration.
+- The plugin code, saved bookmarks and requested access are unchanged.
+
+### Added
+
+- A [Code of Conduct](https://github.com/0xskars/session-bookmark-bokgwi/blob/main/CODE_OF_CONDUCT.md) with private reporting instructions.
+
 ## [0.1.1] - 2026-12-18
 
 Smaller images and a cover for the plugin page. The plugin's code and the access it asks for are the same as in 0.1.0.

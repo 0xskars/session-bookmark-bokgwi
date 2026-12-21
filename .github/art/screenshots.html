@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- The README screenshots (images/screenshots-dark.webp, screenshots-light.webp): three panel captures side by side on the
-     cover's paper, warm in light and charcoal in dark, with halftone dots rising from the edges and one red bookmark ribbon.
+     illustration's paper, warm in light and charcoal in dark, with halftone dots rising from the edges and one red bookmark ribbon.
      make.sh renders it at 1600×1000 ×1.6 (2560×1600); the hash picks the theme (#dark or #light) and the captures sit in
      captures/ beside it as <moment>-<theme>.png, 420 × 882 CSS px each. -->
 <html>
@@ -48,7 +48,7 @@
     document.body.className = theme
     for (const img of document.querySelectorAll('[data-shot]')) img.src = `captures/${img.dataset.shot}-${theme}.png`
 
-    // A 45° halftone screen whose dots grow toward the bottom-left corner and the bottom edge, like the cover's print shading.
+    // A 45° halftone screen whose dots grow toward the bottom-left corner and the bottom edge, like the illustration's print shading.
     const canvas = document.querySelector('.halftone')
     const scale = window.devicePixelRatio || 1
     canvas.width = 1600 * scale

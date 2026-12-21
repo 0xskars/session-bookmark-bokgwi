@@ -1,6 +1,6 @@
 ---
 name: Feature request
-about: Suggest something Session Bookmark should do
+about: Suggest something Session Bookmark Bokgwi should do
 labels: enhancement
 ---
 
@@ -11,4 +11,4 @@ What are you trying to do, and what gets in the way?
 What would you like Session Bookmark to do?
 
 **Your setup**
-Which agent stores do you use, and is Orca local or remote?
+Which agent stores do you use, and is Orca local or remote? Use sample sessions only. Leave out real titles, paths and transcripts.

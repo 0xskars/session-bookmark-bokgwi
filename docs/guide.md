@@ -1,6 +1,8 @@
-# Session Bookmark — guide
+# Session Bookmark Bokgwi guide
 
-Session Bookmark keeps a session list that does not depend on Orca still having the session. It reads the agents' own files, adds Orca's live state, and gives you one place to pin, file, label, search and resume.
+Bokgwi combines local agent sessions with Orca's history and live terminals. You can find a session after its tab closes, even if Orca no longer lists it.
+
+[Getting started](#getting-started) · [Recovery](#resume) · [Settings](#settings) · [Limits](#limits) · [Privacy](#privacy) · [Troubleshooting](#troubleshooting)
 
 <p align="center">
   <picture>
@@ -11,7 +13,9 @@ Session Bookmark keeps a session list that does not depend on Orca still having 
 
 ## Getting started
 
-The panel lives in Orca's right sidebar, behind the bookmark icon. The **Bookmarks** item in the status bar shows or hides that sidebar.
+Install [Session Bookmark Bokgwi](https://orca.dev/plugins/0xskars/session-bookmark-bokgwi) in Orca 1.4.295 or newer. If you use the [CLI install command](../README.md#install), review the [requested access](../SECURITY.md) and rerun the command with `--approve` and the fingerprint Orca printed.
+
+Open **Session Bookmark** from the bookmark icon in Orca's right sidebar or run `orca plugin open 0xskars.session-bookmark-bokgwi`. The **Bookmarks** status bar item and **Session Bookmark: Toggle sidebar** show or hide that sidebar. **Bookmarks** starts empty.
 
 1. Open **All**. It lists the sessions from the chosen time range, grouped by project. Search finds one by title, first prompt, project, label or a file it touched.
 2. Select a session with a click or Space. Its title, project, **Resume** and **Pin** appear under the list, or beside it in a wide sidebar.
@@ -30,14 +34,14 @@ The panel lives in Orca's right sidebar, behind the bookmark icon. The **Bookmar
 | Codex | `~/.codex/sessions` and `archived_sessions`, `rollout-*.jsonl` | `session_meta.payload.id`; resume with `codex resume <id>` |
 | Orca history | `agent.listSessions` | adds live/running state and sessions Orca only kept in its journal |
 
-Only the first 256 KiB and last 128 KiB of a transcript are read on a scan. The header gives the title, cwd and first request; the windows give the file paths a session touched and whether its last turn was left mid-tool. Subagent transcripts are skipped. The index is kept in the plugin's own storage in chunks; it is a cache, not the source of truth. Delete it and the next scan rebuilds it from the agents' files.
+The scan reads at most the first 256 KiB and last 128 KiB of a transcript. It can miss files touched only in the middle of a long session. The index is a cache that a scan can rebuild from the agents' files. Pins, folders, labels and colors survive restarts in separate plugin storage entries; a scan cannot reconstruct them if you clear that storage.
 
 ## Projects
 
 A row starts at its cwd's git root. If the transcript shows a strong file majority in another git root, the row moves there:
 
 - `edit` and `write` count 5; `read`, `grep` and `glob` count 1.
-- A project needs at least 2 weighted hits and 60% of the touched paths.
+- A different project needs at least 2 weighted hits and 60% of the total weight.
 - Paths under the agents' own stores, `node_modules`, `.git` and Orca's data are ignored.
 - A manual **Move** always wins and is stored per session key.
 
@@ -137,19 +141,37 @@ Search looks at the title, first prompt, project, folder, branch, cwd, labels an
 
 ## Resume
 
-The ladder is:
+By default, **Resume** tries these steps in order. After a crash or a closed tab, use **All** to find the session if you hadn't bookmarked it.
 
 1. **Focus** the terminal if Orca lists one for the session.
-2. **Orca Resume** (`agent.resume`) with the workspace that holds the project.
+2. **Orca Resume** (`agent.resume`) in the session's Orca workspace, or one containing the project.
 3. **CLI** in a new Orca terminal:
    - OMP: `omp --resume '<file>' --cwd '<project or original cwd>'`
    - Claude: `cd '<original cwd>' && claude --resume '<id>'`
    - Codex: `cd '<original cwd>' && codex resume '<id>'`
-4. **Handoff**: `agent.launch` with a new prompt built from the title, first request, last answer and touched files.
+4. **Handoff**: start a new session with the same agent. The prompt includes the title, project, original working directory and, when available, the branch, excerpts from the first request and last answer, and touched files. This is not a copy of the conversation.
 
-`resume.mode` picks `auto` (all four), `orca`, `cli` or `handoff`. **Handoff** under a session's **Details** starts one directly.
+**Details → Handoff** asks for a handoff without trying Orca Resume or the CLI. A reachable terminal takes priority in every mode. Otherwise, open the project in Orca first: even a handoff needs a workspace.
 
-When a session's folder is gone, OMP still resumes from its file and the project path. Claude and Codex cannot: their CLIs look up the session from the original cwd, so Session Bookmark offers a handoff instead of copying or rewriting their files. **journal only** means Orca has a chat record but no provider transcript; only a handoff can continue it.
+## Settings
+
+| Plugin setting | Default | What it controls |
+| --- | --- | --- |
+| Scan OMP sessions | On | Read OMP's sessions, including profiles. |
+| Scan Claude Code sessions | On | Read Claude Code's project directories. |
+| Scan Codex sessions | On | Read current and archived Codex rollouts. |
+| Resume with | `auto` | After Focus, try Orca, CLI, then handoff. Choose `orca`, `cli` or `handoff` to try just that method after Focus. |
+| Keep the scan for (seconds) | 30 | Reuse a scan for 5–600 seconds. Refresh or **Session Bookmark: Scan sessions now** scans immediately. |
+
+Turning off a scan also filters that agent out of Bokgwi's history and live results on the next scan. It does not delete anything from Orca or the agent's store.
+
+## Limits
+
+- **Local files only.** Bokgwi's own scan does not read remote machines, SSH or WSL stores, or OpenCode's SQLite database. It also asks Orca for up to 200 history records, which can include WSL sessions on Windows.
+- **Folder gone.** OMP can use its transcript file and the project path. The Claude Code and Codex CLIs need the original working directory. Try a handoff instead of moving or rewriting transcripts.
+- **No transcript** or **journal only**: the CLI cannot reopen a missing file. If Orca cannot resume it either, a handoff can use only the context still available. A journal record alone has no conversation text.
+- **Labels**: up to eight per session and 24 characters per name. See [Labels](#labels) for naming and merging.
+- **Platforms**: developed on macOS. CI tests on Linux with Orca 1.4.295. Windows is untested.
 
 ## Health
 
@@ -157,7 +179,9 @@ Health shows only beside **Resume**, in the selected session or its card, as a n
 
 ## Privacy
 
-Nothing leaves the machine. The plugin does not write to agent stores, Orca's database, or any transcript. It stores only the session index, pins, labels, folders and their colors, open counts, the chosen time range and manual project choices in its own plugin storage. Titles and a first request can contain sensitive text; they stay local.
+Bokgwi makes no network requests or Keychain prompts. It reads agent stores and transcripts without writing to them. Its index and bookmarks live in local plugin storage, not in your repositories or the agents' files.
+
+A handoff shares context with a new agent session. The agent may send sensitive text or paths to its provider. To prevent automatic handoffs, set **Resume with** to `orca` or `cli`. See [Security](../SECURITY.md) for what the plugin reads and why it needs each permission.
 
 ## Troubleshooting
 
@@ -166,3 +190,7 @@ Nothing leaves the machine. The plugin does not write to agent stores, Orca's da
 - **Resume opens the wrong place**: Orca Resume uses the session's workspace/account. Use **Handoff** or set `resume.mode` to `cli`.
 - **Claude says "No conversation found"**: its original cwd moved or was deleted. Use **Handoff**; Session Bookmark will not rewrite Claude's project directories.
 - **The list looks stale**: the scan is reused for `cache.seconds`; the refresh button scans now.
+
+---
+
+Bokgwi (복귀) means “return to duty.” [See the original cat illustration](../images/illustration.webp).

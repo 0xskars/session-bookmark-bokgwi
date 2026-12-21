@@ -8,7 +8,7 @@ Then send what you found, how to reproduce it, and the Session Bookmark and Orca
 
 Fixes go into the next release.
 
-## What Session Bookmark can do
+## What Session Bookmark Bokgwi can do
 
 Session Bookmark is a `trusted-worker` plugin: its worker runs as a Node.js process on the Orca host with your user account's access. It makes no network requests and opens no Keychain prompts.
 
@@ -30,7 +30,7 @@ It asks Orca for:
 | `storage:own` | Keep the session index, pins, labels, folders, colors, open counts and project choices. |
 | `settings:own` | Read and change its own settings. |
 | `workspace:read` | List workspaces and the agents running in them. |
-| `workspace:write` | Focus a terminal, show a workspace, open a workspace's file. |
+| `workspace:write` | Focus a terminal or show a workspace. |
 | `agent:read` | Hear agent status changes and see live sessions. |
 | `agent:launch` | Resume a session with Orca, or start a handoff. |
 | `history:read` | List past sessions from Orca's Agent Session History. |
@@ -40,6 +40,6 @@ It asks Orca for:
 
 ## Data handling
 
-Session titles, first requests and file paths can contain sensitive text. They stay in the plugin's local storage and the panel; the plugin sends them nowhere. A handoff prompt goes to the agent you choose, in your own terminal, exactly as if you typed it.
+The local index can contain sensitive text: titles, first requests, last replies, branches and file paths. A [handoff](docs/guide.md#resume) passes available context from that index to a new agent session. This can happen automatically when **Resume with** is `auto`. The agent may send that prompt to its provider. Choose `orca` or `cli` to avoid automatic handoffs.
 
-Tests, `orca plugin check` scenarios and screenshots use sample sessions only (`src/ui/panel.check.ts` and the test fixtures), never anyone's own sessions. The cover, in the README and on the plugin page, is an illustration and holds no session data.
+Tests, `orca plugin check` scenarios, the marketplace cover and screenshots use sample sessions only (`src/ui/panel.check.ts` and the test fixtures), never anyone's own sessions.

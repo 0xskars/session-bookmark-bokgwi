@@ -1,0 +1,47 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Session Bookmark Bokgwi</title>
+<style>
+  html, body { margin: 0; width: 1920px; height: 1200px; overflow: hidden; }
+  body {
+    position: relative;
+    font-family: -apple-system, system-ui, sans-serif;
+    color: #f8f8fc;
+    background:
+      radial-gradient(ellipse 680px 500px at 98% 99%, #3a74684d, transparent),
+      radial-gradient(ellipse 840px 860px at 77% 42%, #6465ba 0%, #303059 57%, transparent),
+      radial-gradient(ellipse 900px 480px at 22% 113%, #343268, transparent),
+      radial-gradient(ellipse 690px 360px at 26% -5%, #35344955, transparent), #0d0e15;
+  }
+  .ribbon {
+    position: absolute; top: -120px; left: 995px; width: 262px; height: 1140px;
+    transform: rotate(13deg); filter: drop-shadow(12px 24px 38px #05051a99);
+  }
+  .ribbon::before {
+    content: ''; display: block; height: 100%;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 91%, 0 100%);
+    background:
+      linear-gradient(90deg, #e4e1ff80, transparent 1%, transparent 49.8%, #ffffff35 50%, #15144444 50.3%, transparent 99%, #dcd8ff66),
+      linear-gradient(169deg, #191b37 4%, #4c4e96 21%, #303161 44%, #6769c6 72%, #9496ed 86%, #5759ad);
+  }
+  main { position: absolute; left: 144px; top: 228px; }
+  .icon { display: block; width: 184px; margin-left: -6px; filter: drop-shadow(0 0 2px #abaeffaa) drop-shadow(0 16px 24px #070815aa); }
+  .category { margin-top: 54px; font-size: 34px; font-weight: 700; letter-spacing: 0.16em; color: #b0b2ff; text-transform: uppercase; }
+  h1 { margin: 20px 0 48px -0.045em; font-size: 206px; line-height: 1; font-weight: 800; letter-spacing: -0.022em; }
+  p { margin: 0; color: #c0c1d0; font-size: 53px; line-height: 1.28; letter-spacing: -0.018em; }
+  strong { color: #f4f4fb; font-weight: 600; }
+  /* Native pixels from screenshots.html: the third panel at (1050, 59) × 1.6, through the third card. */
+  .cards {
+    position: absolute; right: 144px; top: 118px; width: 672px; height: 964px; border-radius: 23px;
+    background: url('../../images/screenshots-dark.webp') -1680px -95px no-repeat;
+    box-shadow: 0 0 0 2px #ffffff30, 0 10px 25px #05061840, 0 45px 95px #03041299;
+  }
+</style>
+<div class="ribbon"></div>
+<main>
+  <img class="icon" src="../../images/icon.png" alt="" />
+  <div class="category">Session Bookmark for Orca</div>
+  <h1>Bokgwi</h1>
+  <p>Pin your agent sessions.<br /><strong>Resume after a crash.</strong></p>
+</main>
+<div class="cards"></div>
